@@ -4,12 +4,11 @@ CtrBootManager needs a configuration file to be customized. The configuration fi
 
 This configuration file is a ".ini" document style. So the syntax of this file must look like this:
 
-<br>[category1]</br>
-<br>property1=value1;
-<br>property2=value2;
-
+`<br>[category1]</br>
+<br>property1=value1;</br>
+<br>property2=value2;</br>
 <br>[category2]</br>
-<br>property3=value3;</br>
+<br>property3=value3;</br>`
 
 Currently, CtrBootManager reads the following categories:
 - [general] : generic boot parameters
