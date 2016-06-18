@@ -187,6 +187,7 @@ Once movie is played and all its loops are over, CtrBootManager will fallback on
 CtrBootManager is compatible with BootAnim9 movies.
 To generate your own movies, you can follow "cots" tutorial:
 https://gbatemp.net/threads/tutorial-a9lh-boot-animations.430867/
+
 However, the "framerate" will be ignored and, if the movie is compressed, you must specify it in the "compression" property.
 
 
