@@ -21,11 +21,11 @@ Currently, CtrBootManager reads the following categories:
 
 # General category properties
 
-[general]
-timeout=-1;
-recovery=3;
-default=3;
-autobootfix=8;
+    [general]
+    timeout=-1;
+    recovery=3;
+    default=3;
+    autobootfix=8;
 
 - "default" : the entry index which will be selected on CtrBootManager start
 - "timeout" : the time in seconds before automatic boot on default entry if no key is pressed
@@ -51,16 +51,16 @@ Those properties are all integer values.
 
 # Theme category properties
 
-[theme]
-bgTop1=000000;
-bgTop2=000000;
-bgBottom=000000;
-highlight=FF00004F;
-borders=C9FFFCBF;
-font1=C9FFFCBF;
-font2=C9FFFC;
-bgImgTop=/directory/image_RGB_400x240.bin;
-bgImgBot=/directory/image_RGB_320x240.bin;
+    [theme]
+    bgTop1=000000;
+    bgTop2=000000;
+    bgBottom=000000;
+    highlight=FF00004F;
+    borders=C9FFFCBF;
+    font1=C9FFFCBF;
+    font2=C9FFFC;
+    bgImgTop=/directory/image_RGB_400x240.bin;
+    bgImgBot=/directory/image_RGB_320x240.bin;
 
 - "bgTop1" : RGB color on top screen (gradient bottom)
 - "bgTop2" : RGB color on top screen (gradient top)
@@ -101,15 +101,15 @@ Don't forget that you need a RGB image, no transparency! So uncheck "preserve tr
 
 # Animation category properties
 
-[animation]
-bgTop1=30:0:FF0000;
-bgTop2=30:15:0000FF;
-bgBottom=20:0:00FF00;
-highlight=12:0:FF0000AF;
-borders=30:0:C9FFFCBF;
-font1=12:0:FFFFFFFF;
-font2=12:0:FFFFFF;
-menuFadeIn=20:10;
+    [animation]
+    bgTop1=30:0:FF0000;
+    bgTop2=30:15:0000FF;
+    bgBottom=20:0:00FF00;
+    highlight=12:0:FF0000AF;
+    borders=30:0:C9FFFCBF;
+    font1=12:0:FFFFFFFF;
+    font2=12:0:FFFFFF;
+    menuFadeIn=20:10;
 
 WARNING: Most animation properties have the same name as theme properties, so category is essential to avoid any confusion!
 
@@ -129,25 +129,25 @@ So menu elements take "X"+"Y" frames to appear with their maximum opacity.
 
 # Movies categories properties
 
-[topMovie]
-path=/anim/0/anim;
-compression=QuickLZ;
-loopCount=infinite;
-loopStreamType=compressed_memory;
-loopReverse=yes;
-loopStartFrame=10;
-delayOnLoopStart=5;
-loopEndFrame=30;
-delayOnLoopEnd=5;
+    [topMovie]
+    path=/anim/0/anim;
+    compression=QuickLZ;
+    loopCount=infinite;
+    loopStreamType=compressed_memory;
+    loopReverse=yes;
+    loopStartFrame=10;
+    delayOnLoopStart=5;
+    loopEndFrame=30;
+    delayOnLoopEnd=5;
 
-[bottomMovie]
-path=/anim/0/bottom_anim;
-compression=0;
-loopCount=5;
-loopStreamType=memory;
-loopReverse=no;
-loopStartFrame=0;
-loopEndFrame=-1;
+    [bottomMovie]
+    path=/anim/0/bottom_anim;
+    compression=0;
+    loopCount=5;
+    loopStreamType=memory;
+    loopReverse=no;
+    loopStartFrame=0;
+    loopEndFrame=-1;
 
 The "topMovie" category allows to setup a movie for top screen and the "bottom" category is for the bottom screen.
 Keep in mind that movie resolution must be 400x240 for top screen and 320x240 for bottom screen.
@@ -191,23 +191,23 @@ However, the "framerate" will be ignored and, if the movie is compressed, you mu
 
 # Entries category properties
 
-[entry]
-title=Luma3DS;
-path=/MyLuma3DSPath.bin;
-offset=0;
-patchMemSearch=730064006D0063003A002F00;
-patchMemOverwriteWStr=sdmc:/MyLuma3DSPath.bin;
-patchOccurence=1;
-key=-1;
+    [entry]
+    title=Luma3DS;
+    path=/MyLuma3DSPath.bin;
+    offset=0;
+    patchMemSearch=730064006D0063003A002F00;
+    patchMemOverwriteWStr=sdmc:/MyLuma3DSPath.bin;
+    patchOccurence=1;
+    key=-1;
 
-[entry]
-title=CtrBootManager with another configuration;
-path=/luma/payloads/start_CtrBootManager9.bin;
-offset=0;
-patchMemSearch=2F61396C682E63666700;
-patchMemOverwriteStr=/other_a9lh.cfg;
-patchOccurence=0;
-key=-1;
+    [entry]
+    title=CtrBootManager with another configuration;
+    path=/luma/payloads/start_CtrBootManager9.bin;
+    offset=0;
+    patchMemSearch=2F61396C682E63666700;
+    patchMemOverwriteStr=/other_a9lh.cfg;
+    patchOccurence=0;
+    key=-1;
 
 All CtrBootManager versions read the following properties:
 - "title" : title to display in menu
