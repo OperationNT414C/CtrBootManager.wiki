@@ -4,12 +4,12 @@ CtrBootManager needs a configuration file to be customized. The configuration fi
 
 This configuration file is a ".ini" document style. So the syntax of this file must look like this:
 
-[category1]
+`[category1]
 property1=value1;
 property2=value2;
 
 [category2]
-property3=value3;
+property3=value3;`
 
 Currently, CtrBootManager reads the following categories:
 - [general] : generic boot parameters
@@ -19,13 +19,13 @@ Currently, CtrBootManager reads the following categories:
 - [entry] : list of possible boot entries (first opened menu)
 
 
-General category properties
+# General category properties
 
-[general]
+`[general]
 timeout=-1;
 recovery=3;
 default=3;
-autobootfix=8;
+autobootfix=8;`
 
 - "default" : the entry index which will be selected on CtrBootManager start
 - "timeout" : the time in seconds before automatic boot on default entry if no key is pressed
@@ -49,9 +49,9 @@ autobootfix=8;
 Those properties are all integer values.
 
 
-Theme category properties
+# Theme category properties
 
-[theme]
+`[theme]
 bgTop1=000000;
 bgTop2=000000;
 bgBottom=000000;
@@ -60,7 +60,7 @@ borders=C9FFFCBF;
 font1=C9FFFCBF;
 font2=C9FFFC;
 bgImgTop=/directory/image_RGB_400x240.bin;
-bgImgBot=/directory/image_RGB_320x240.bin;
+bgImgBot=/directory/image_RGB_320x240.bin;`
 
 - "bgTop1" : RGB color on top screen (gradient bottom)
 - "bgTop2" : RGB color on top screen (gradient top)
@@ -99,9 +99,9 @@ https://xem.github.io/3DShomebrew/tools/image-to-bin.html
 Don't forget that you need a RGB image, no transparency! So uncheck "preserve transparency" box on the given page.
 
 
-Animation category properties
+# Animation category properties
 
-[animation]
+`[animation]
 bgTop1=30:0:FF0000;
 bgTop2=30:15:0000FF;
 bgBottom=20:0:00FF00;
@@ -109,7 +109,7 @@ highlight=12:0:FF0000AF;
 borders=30:0:C9FFFCBF;
 font1=12:0:FFFFFFFF;
 font2=12:0:FFFFFF;
-menuFadeIn=20:10;
+menuFadeIn=20:10;`
 
 WARNING: Most animation properties have the same name as theme properties, so category is essential to avoid any confusion!
 
@@ -127,9 +127,9 @@ It follows this syntax: "X:Y"
 So menu elements take "X"+"Y" frames to appear with their maximum opacity.
 
 
-Movies categories properties
+# Movies categories properties
 
-[topMovie]
+`[topMovie]
 path=/anim/0/anim;
 compression=QuickLZ;
 loopCount=infinite;
@@ -147,7 +147,7 @@ loopCount=5;
 loopStreamType=memory;
 loopReverse=no;
 loopStartFrame=0;
-loopEndFrame=-1;
+loopEndFrame=-1;`
 
 The "topMovie" category allows to setup a movie for top screen and the "bottom" category is for the bottom screen.
 Keep in mind that movie resolution must be 400x240 for top screen and 320x240 for bottom screen.
@@ -189,9 +189,9 @@ https://gbatemp.net/threads/tutorial-a9lh-boot-animations.430867/
 However, the "framerate" will be ignored and, if the movie is compressed, you must specify it in the "compression" property.
 
 
-Entries category properties
+# Entries category properties
 
-[entry]
+`[entry]
 title=Luma3DS;
 path=/MyLuma3DSPath.bin;
 offset=0;
@@ -207,7 +207,7 @@ offset=0;
 patchMemSearch=2F61396C682E63666700;
 patchMemOverwriteStr=/other_a9lh.cfg;
 patchOccurence=0;
-key=-1;
+key=-1;`
 
 All CtrBootManager versions read the following properties:
 - "title" : title to display in menu
