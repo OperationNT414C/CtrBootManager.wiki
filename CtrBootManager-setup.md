@@ -96,6 +96,7 @@ You can replace an RGBA color with an RGB color, in that case "AA" will be at ma
 
 For images, you can use this web tool to convert most files:
 https://xem.github.io/3DShomebrew/tools/image-to-bin.html
+
 Don't forget that you need a RGB image, no transparency! So uncheck "preserve transparency" box on the given page.
 
 
@@ -223,7 +224,7 @@ All CtrBootManager versions read the following properties:
   - This property MUST be used to end an entry!
 
 Only A9LH version supports binary patch feature. This feature allow to dynamicaly modify the loaded binary.
-This feature primary usage was for Luma3DS which must internally have its path for GBA and TWL reboot support.
+The feature primary usage was for Luma3DS which must internally have its path for GBA and TWL reboot support.
 
 So the following properties are read by A9LH version:
 - "patchMemSearch" : binary data (in hexadecimal form) to search in loaded binary file
