@@ -1,4 +1,4 @@
-CtrBootManager needs a configuration file to be customized. The configuration file must be ta following path:
+CtrBootManager needs a configuration file to be customized. The configuration file must be at following path:
 - SDCardRoot:/boot.cfg for CtrBootManager.3dsx
 - SDCardRoot:/a9lh.cfg for CtrBootManager9.bin
 
