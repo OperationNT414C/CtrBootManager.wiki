@@ -1,4 +1,4 @@
-CtrBootManager needs a configuration file to be customized. The configuration file must be at following path:
+CtrBootManager needs a configuration file to be customized. The configuration file must be ta following path:
 - SDCardRoot:/boot.cfg for CtrBootManager.3dsx
 - SDCardRoot:/a9lh.cfg for CtrBootManager9.bin
 
@@ -61,6 +61,7 @@ Those properties are all integer values.
     font2=C9FFFC;
     bgImgTop=/directory/image_RGB_400x240.bin;
     bgImgBot=/directory/image_RGB_320x240.bin;
+    bgImgTop3D=/directory/image_RGB_400x240_RightSide.bin;
 
 - "bgTop1" : RGB color on top screen (gradient bottom)
 - "bgTop2" : RGB color on top screen (gradient top)
@@ -75,6 +76,11 @@ Those properties are all integer values.
 - "bgImgBot" : path to an image for bottom screen
   - It hides impact of "bgBottom" property
   - The given image must have a resolution of 320x240 and it must be in RGB format (its size must be 230400 bytes)
+- "bgImgTop3D" : path to an image for top screen (only for 3DSX version)
+  - Having this property active with a valid image will activate 3D display
+  - The given image must correspond to the right eye view ("bgImgTop" will be considered as the left eye view)
+  - It hides impact of "bgTop1" and "bgTop2" properties for the right eye
+  - The given image must have a resolution of 400x240 and it must be in RGB format (its size must be 288000 bytes)
 
 Colors are in hexadecimal form.
 For each color channel, 00 is the minimum and FF is the maximum (which represents 255 in decimal value).
@@ -150,7 +156,20 @@ So menu elements take "X"+"Y" frames to appear with their maximum opacity.
     loopStartFrame=0;
     loopEndFrame=-1;
 
+    [top3DMovie]
+    path=/anim/0/anim_RightSide;
+    compression=QuickLZ;
+    loopCount=infinite;
+    loopStreamType=compressed_memory;
+    loopReverse=yes;
+    loopStartFrame=10;
+    delayOnLoopStart=5;
+    loopEndFrame=30;
+    delayOnLoopEnd=5;
+
 The "topMovie" category allows to setup a movie for top screen and the "bottom" category is for the bottom screen.
+The "top3DMovie" category is only for 3DSX version: having a valid movie path for this category will activate 3D display.
+The "top3DMovie" category represents the right eye view and "topMovie" represents the left eye view: except for the path, you shoud keep the same properties for both!
 Keep in mind that movie resolution must be 400x240 for top screen and 320x240 for bottom screen.
 
 Property names are the same for top and bottom movies:
