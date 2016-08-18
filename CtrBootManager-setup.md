@@ -26,6 +26,7 @@ Currently, CtrBootManager reads the following categories:
     recovery=3;
     default=3;
     autobootfix=8;
+    brightness=4;
 
 - "default" : the entry index which will be selected on CtrBootManager start
 - "timeout" : the time in seconds before automatic boot on default entry if no key is pressed
@@ -45,6 +46,9 @@ Currently, CtrBootManager reads the following categories:
   - "10" is the X button
   - "11" is the Y button
 - "autobootfix" (only for 3DSX version) : the number of frames wait before automatic boot (it can avoid some instabilities)
+- "brightness" (only for A9LH version) : the screen initialization brightness
+  - Only 4 brightness levels are supported (values from 0 to 3)
+  - Not used if the screen is already initialized on CtrBootManager start
 
 Those properties are all integer values.
 
@@ -59,9 +63,13 @@ Those properties are all integer values.
     borders=C9FFFCBF;
     font1=C9FFFCBF;
     font2=C9FFFC;
+    font3=C9FFFC;
     bgImgTop=/directory/image_RGB_400x240.bin;
-    bgImgBot=/directory/image_RGB_320x240.bin;
+    bgImgTopAlpha=no;
+    bgImgBot=/directory/image_RGBA_320x240.bin;
+    bgImgBotAlpha=yes;
     bgImgTop3D=/directory/image_RGB_400x240_RightSide.bin;
+    bgImgTop3DAlpha=no;
 
 - "bgTop1" : RGB color on top screen (gradient bottom)
 - "bgTop2" : RGB color on top screen (gradient top)
@@ -70,17 +78,21 @@ Those properties are all integer values.
 - "borders" : RGBA color for border lines
 - "font1" : RGBA color for all texts execpt the one under selection
 - "font2" : RGBA color for text under selection
+- "font3" : RGBA color for texts on the bottom screen (if not defined, "font1" color is used for botoom screen texts)
 - "bgImgTop" : path to an image for top screen
-  - It hides impact of "bgTop1" and "bgTop2" properties
-  - The given image must have a resolution of 400x240 and it must be in RGB format (its size must be 288000 bytes)
+  - It hides impact of "bgTop1" and "bgTop2" properties if there is no "bgImgTopFadeIn" property
+  - The given image must have a resolution of 400x240 (its size must be 288000 bytes for RGB format and 384000 for RGBA)
+- "bgImgTopAlpha" : defines if "bgImgTop" is in RGBA format ("true", "yes" or a not null value for RGBA)
 - "bgImgBot" : path to an image for bottom screen
-  - It hides impact of "bgBottom" property
-  - The given image must have a resolution of 320x240 and it must be in RGB format (its size must be 230400 bytes)
+  - It hides impact of "bgBottom" property if there is no "bgImgBotFadeIn" property
+  - The given image must have a resolution of 320x240 (its size must be 230400 bytes for RGB format and 307200 for RGBA)
+- "bgImgBotAlpha" : defines if "bgImgBot" is in RGBA format ("true", "yes" or a not null value for RGBA)
 - "bgImgTop3D" : path to an image for top screen (only for 3DSX version)
   - Having this property active with a valid image will activate 3D display
   - The given image must correspond to the right eye view ("bgImgTop" will be considered as the left eye view)
-  - It hides impact of "bgTop1" and "bgTop2" properties for the right eye
-  - The given image must have a resolution of 400x240 and it must be in RGB format (its size must be 288000 bytes)
+  - It hides impact of "bgTop1" and "bgTop2" properties for the right eye if there is no "bgImgTopFadeIn" property
+  - The given image must have a resolution of 400x240 (its size must be 288000 bytes for RGB format and 384000 for RGBA)
+- "bgImgTop3DAlpha" : defines if "bgImgTop3D" is in RGBA format ("true", "yes" or a not null value for RGBA)
 
 Colors are in hexadecimal form.
 For each color channel, 00 is the minimum and FF is the maximum (which represents 255 in decimal value).
@@ -103,7 +115,7 @@ You can replace an RGBA color with an RGB color, in that case "AA" will be at ma
 For images, you can use this web tool to convert most files:
 https://xem.github.io/3DShomebrew/tools/image-to-bin.html
 
-Don't forget that you need a RGB image, no transparency! So uncheck "preserve transparency" box on the given page.
+If your image has an alpha channel, you must check "preserve transparency" box on the given page and set the "bgImgXXXAlpha" property to indicate the RGBA format.
 
 
 # Animation category properties
@@ -116,7 +128,10 @@ Don't forget that you need a RGB image, no transparency! So uncheck "preserve tr
     borders=30:0:C9FFFCBF;
     font1=12:0:FFFFFFFF;
     font2=12:0:FFFFFF;
+    font3=12:0:FFFFFF;
     menuFadeIn=20:10;
+    bgImgTopFadeIn=0:20;
+    bgImgBotFadeIn=0:20;
 
 WARNING: Most animation properties have the same name as theme properties, so category is essential to avoid any confusion!
 
@@ -126,12 +141,13 @@ For properties which have the same name as properties inside the theme category,
 - Y is an integer which adds an offset (if 2 animated properties have the same duration but you wish them to be desynchronized)
 A complete animation loop for a property is 2 times "X" (for a round-trip).
 
-The only property which doesn't have a common name with a theme category property is "menuFadeIn".
-This property allow to hide all menu elements (texts, selection rectangle and borders) during a given time, then they fully appear in another given time.
-It follows this syntax: "X:Y"
-- X is the time in frames where all menu elements stay hidden
+The only properties which don't have a common name with a theme category property are "menuFadeIn", "bgImgTopFadeIn" and "bgImgBotFadeIn".
+The "menuFadeIn" property allow to hide all menu elements (texts, selection rectangle, thumbnails and borders) during a given time, then they fully appear in another given time.
+The "bgImgTopFadeIn"/"bgImgBotFadeIn" allow to hide the top/bottom screen background images during a given time, then the images fully appear in another given time.
+Those properties follow this syntax: "X:Y"
+- X is the time in frames where the elements stay hidden
 - Y is the time in frame for elements apparition with full opacity
-So menu elements take "X"+"Y" frames to appear with their maximum opacity.
+So elements take "X"+"Y" frames to appear with their maximum opacity.
 
 
 # Movies categories properties
@@ -219,6 +235,10 @@ However, the "framerate" will be ignored and, if the movie is compressed, you mu
     patchMemSearch=730064006D0063003A002F00;
     patchMemOverwriteWStr=sdmc:/MyLuma3DSPath.bin;
     patchOccurence=1;
+    thumbTop=/luma_thumb.bin;
+    thumbTopParams=316:12:64:64:yes;
+    thumbBot=/luma_thumb.bin;
+    thumbBotParams=236:12:64:64:yes;
     key=-1;
 
     [entry]
@@ -238,10 +258,24 @@ All CtrBootManager versions read the following properties:
 - "offset" : entry point offset in binary file in hexadecimal value
   - For ".3dsx" and most ".bin" binary files, it should be "0"
   - For most ".dat" binary files, it should be "12000"
+- "thumbTop" : path to thumbnail which is displayed on top screen when the entry is selected
+- "thumbTopParams" : top screen thumbnail parameters (ignored if there is "thumbTop" is empty)
+- "thumbTop3D" : path to thumbnail which is displayed on top screen when the entry is selected
+- "thumbTop3DParams" : right eye top screen thumbnail parameters (ignored if there is "thumbTop3D" is empty)
+- "thumbBot" : path to thumbnail which is displayed on bottom screen when the entry is selected
+- "thumbBotParams" : bottom screen thumbnail parameters (ignored if there is "thumbBot" is empty)
 - "key" : key which could be maintained at CtrBootManager start to direcly boot into this entry
   - The key values are the same as "recovery" property description in "[general]" category
   - "-1" means that the entry cannot be directly boot by maintaining a key
   - This property MUST be used to end an entry!
+
+Thumbnail parameter properties follow this syntax: "X:Y:W:H:A"
+- "X" and "Y" represent the thumbnail position
+- "W" and "H" represent the thumbnail size (width and height)
+- "A" indicates if the thumbnail is in RGBA format ("true", "yes" or a not null value for RGBA)
+
+Like background images, thumbnails are image raw data. Most formats can be converted to this raw data using this web page:
+https://xem.github.io/3DShomebrew/tools/image-to-bin.html
 
 Only A9LH version supports binary patch feature. This feature allow to dynamicaly modify the loaded binary.
 The feature primary usage was for Luma3DS which must internally have its path for GBA and TWL reboot support.
