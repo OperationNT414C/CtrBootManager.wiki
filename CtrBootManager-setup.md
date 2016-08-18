@@ -259,11 +259,11 @@ All CtrBootManager versions read the following properties:
   - For ".3dsx" and most ".bin" binary files, it should be "0"
   - For most ".dat" binary files, it should be "12000"
 - "thumbTop" : path to thumbnail which is displayed on top screen when the entry is selected
-- "thumbTopParams" : top screen thumbnail parameters (ignored if there is "thumbTop" is empty)
-- "thumbTop3D" : path to thumbnail which is displayed on top screen when the entry is selected
-- "thumbTop3DParams" : right eye top screen thumbnail parameters (ignored if there is "thumbTop3D" is empty)
+- "thumbTopParams" : top screen thumbnail parameters (ignored if "thumbTop" is empty)
+- "thumbTop3D" (3DSX version only) : path to thumbnail which is displayed on top screen when the entry is selected
+- "thumbTop3DParams" (3DSX version only) : right eye top screen thumbnail parameters (ignored if "thumbTop3D" is empty)
 - "thumbBot" : path to thumbnail which is displayed on bottom screen when the entry is selected
-- "thumbBotParams" : bottom screen thumbnail parameters (ignored if there is "thumbBot" is empty)
+- "thumbBotParams" : bottom screen thumbnail parameters (ignored if "thumbBot" is empty)
 - "key" : key which could be maintained at CtrBootManager start to direcly boot into this entry
   - The key values are the same as "recovery" property description in "[general]" category
   - "-1" means that the entry cannot be directly boot by maintaining a key
