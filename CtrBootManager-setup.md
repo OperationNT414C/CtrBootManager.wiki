@@ -303,4 +303,4 @@ The "[entry]" category text can be repeat for each boot entry to simplify config
 However, it is the "key" property which really ends an entry and starts a new one!
 The same goes for binary patches, each patch is ended with "patchOccurence" property.
 
-Up to 11 entries are supported with 4 binary patches per entry.
+Up to 4 binary patches are supported per entry.
