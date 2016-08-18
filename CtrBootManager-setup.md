@@ -277,7 +277,7 @@ Thumbnail parameter properties follow this syntax: "X:Y:W:H:A"
 Like background images, thumbnails are image raw data. Most formats can be converted to this raw data using this web page:
 https://xem.github.io/3DShomebrew/tools/image-to-bin.html
 
-Only A9LH version supports binary patch feature. This feature allow to dynamicaly modify the loaded binary.
+A9LH version supports binary patch feature. This feature allow to dynamicaly modify the loaded binary.
 The feature primary usage was for Luma3DS which must internally have its path for GBA and TWL reboot support.
 
 So the following properties are read by A9LH version:
