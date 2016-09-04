@@ -13,9 +13,11 @@ This configuration file is a ".ini" document style. So the syntax of this file m
 
 Currently, CtrBootManager reads the following categories:
 - [general] : generic boot parameters
+- [password] : password settings
 - [theme] : background, menu and text default colors
 - [animation] : animations for background, menu and text colors 
 - [topMovie] and [bottomMovie] : setup for top/bottom screen movies
+- [top3DMovie] : setup for top screen right eye movie (only for 3DSX version, activates 3D mode)
 - [entry] : list of possible boot entries (first opened menu)
 
 
@@ -27,7 +29,10 @@ Currently, CtrBootManager reads the following categories:
     default=3;
     autobootfix=8;
     brightness=4;
+    splashTop=/directory/image_RGB_400x240.bin;
+    splashBot=/directory/image_RGB_320x240.bin;
 
+Those properties are integer values:
 - "default" : the entry index which will be selected on CtrBootManager start
 - "timeout" : the time in seconds before automatic boot on default entry if no key is pressed
   - "-1" means disable the timer
@@ -50,7 +55,61 @@ Currently, CtrBootManager reads the following categories:
   - Only 4 brightness levels are supported (values from 0 to 3)
   - Not used if the screen is already initialized on CtrBootManager start
 
-Those properties are all integer values.
+Those properies are strings:
+- "splashTop" : default splash image on top screen when an entry is loaded
+  - If this property is not set, the screen will stay on its last rendered image
+  - "splashTop=clear;" will clear the screen (full black color)
+- "splashBot" : default splash image on bottom screen when an entry is loaded
+  - If this property is not set, the screen will stay on its last rendered image
+  - "splashBot=clear;" will clear the screen (full black color)
+
+
+# Password category properties
+
+    [password]
+    keys=0:1:2:3:4:5:6:7:8:9:10:11:0;
+    attempts=3;
+    failPath=/CustomProgramPath.bin;
+    failOffset=0;
+    failImgTop=/directory/image_RGB_400x240.bin;
+    failImgBot=/directory/image_RGB_320x240.bin;
+
+- "keys" : list of the password keys (maximum of 16 keys supported)
+  - "0" is the A button
+  - "1" is the B button
+  - "2" is the Select button
+  - "3" is the Start button
+  - "4" is the Right direction
+  - "5" is the Left direction
+  - "6" is the Up direction
+  - "7" is the Down direction
+  - "8" is the Right trigger
+  - "9" is the Left trigger
+  - "10" is the X button
+  - "11" is the Y button
+- "attempts" : the maximum autorized attempts
+  - "0" means infinite attempts (never fallback)
+  - If all attempts were wrong, the password check is considered as failed and we enter in the fallback
+- "failPath" : password fallback path
+  - It should be a ".dat" or a ".bin" file for A9LH
+  - ".3dsx" files are only supported by 3DSX version
+  - If this property is empty or not set, the console will freeze using the splash screen configuration
+  - If this property is set to "shutdown", the console will be powered off
+  - If this property is set to "reboot", the console will be rebooted
+  - If this property is set to "homemenu", the console will return to home menu (3DSX version only)
+- "failOffset" : entry point offset (in hexadecimal value) used if password fallback path points out an existing binary file
+  - For ".3dsx" and most ".bin" binary files, it should be "0"
+  - For most ".dat" binary files, it should be "12000"
+- "failImgTop" : splash image on top screen on password fallback
+  - If this property is not set, the screen will stay on its last rendered image
+  - "failImgTop=clear;" will clear the screen (full black color)
+- "failImgBot" : splash image on bottom screen on password fallback
+  - If this property is not set, the screen will stay on its last rendered image
+  - "failImgBot=clear;" will clear the screen (full black color)
+
+If there is a default boot setup in the "[general]" category, the password will only be asked when:
+  - The recovery key is pressed if "timeout" property is 0
+  - Any key is pressed if "timeout" property is strictly positive
 
 
 # Theme category properties
@@ -248,6 +307,8 @@ However, the "framerate" will be ignored and, if the movie is compressed, you mu
     patchMemSearch=2F61396C682E63666700;
     patchMemOverwriteStr=/other_a9lh.cfg;
     patchOccurence=0;
+    splashTop=/directory/image_RGB_400x240.bin;
+    splashBot=/directory/image_RGB_320x240.bin;
     key=-1;
 
 All CtrBootManager versions read the following properties:
@@ -255,7 +316,10 @@ All CtrBootManager versions read the following properties:
 - "path" : the binary file path
   - It should be a ".dat" or a ".bin" file for A9LH
   - ".3dsx" files are only supported by 3DSX version
-- "offset" : entry point offset in binary file in hexadecimal value
+  - If this property is set to "shutdown", the console will be powered off
+  - If this property is set to "reboot", the console will be rebooted
+  - If this property is set to "homemenu", the console will return to home menu (3DSX version only)
+- "offset" : entry point offset (in hexadecimal value) if "path" points out a binary file
   - For ".3dsx" and most ".bin" binary files, it should be "0"
   - For most ".dat" binary files, it should be "12000"
 - "thumbTop" : path to thumbnail which is displayed on top screen when the entry is selected
@@ -264,6 +328,12 @@ All CtrBootManager versions read the following properties:
 - "thumbTop3DParams" (3DSX version only) : right eye top screen thumbnail parameters (ignored if "thumbTop3D" is empty)
 - "thumbBot" : path to thumbnail which is displayed on bottom screen when the entry is selected
 - "thumbBotParams" : bottom screen thumbnail parameters (ignored if "thumbBot" is empty)
+- "splashTop" : splash image on top screen when this entry is loaded
+  - If this property is not set, the screen will stay on its last rendered image
+  - "splashTop=clear;" will clear the screen (full black color)
+- "splashBot" : splash image on bottom screen when this entry is loaded
+  - If this property is not set, the screen will stay on its last rendered image
+  - "splashBot=clear;" will clear the screen (full black color)
 - "key" : key which could be maintained at CtrBootManager start to direcly boot into this entry
   - The key values are the same as "recovery" property description in "[general]" category
   - "-1" means that the entry cannot be directly boot by maintaining a key
