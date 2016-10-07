@@ -55,7 +55,7 @@ Those properties are integer values:
 - "screeninit" (only for A9LH version) : screen initialization for direct chainloading
   - This is only used when "timeout" is set to "0" and the recovery key is not pressed on CtrBootManager start
   - "0" means that the screen will not be initialized on direct chainloading
-  - WARNING: If the chainloaded binary doesn't make any screen initalization, enabing this feature will make it crash!
+  - WARNING: If the chainloaded binary doesn't make any screen initalization, enabling this feature will make it crash!
 - "brightness" (only for A9LH version) : the screen initialization brightness
   - Only 4 brightness levels are supported (values from 0 to 3)
   - Not used if the screen is already initialized on CtrBootManager start
