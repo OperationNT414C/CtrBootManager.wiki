@@ -28,6 +28,7 @@ Currently, CtrBootManager reads the following categories:
     recovery=3;
     default=3;
     autobootfix=8;
+    screeninit=0;
     brightness=4;
     splashTop=/directory/image_RGB_400x240.bin;
     splashBot=/directory/image_RGB_320x240.bin;
@@ -51,6 +52,10 @@ Those properties are integer values:
   - "10" is the X button
   - "11" is the Y button
 - "autobootfix" (only for 3DSX version) : the number of frames wait before automatic boot (it can avoid some instabilities)
+- "screeninit" (only for A9LH version) : screen initialization for direct chainloading
+  - This is only used when "timeout" is set to "0" and the recovery key is not pressed on CtrBootManager start
+  - "0" means that the screen will not be initialized on direct chainloading
+  - WARNING: If the chainloaded binary doesn't make any screen initalization, enabing this feature will make it crash!
 - "brightness" (only for A9LH version) : the screen initialization brightness
   - Only 4 brightness levels are supported (values from 0 to 3)
   - Not used if the screen is already initialized on CtrBootManager start
