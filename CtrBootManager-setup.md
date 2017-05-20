@@ -1,6 +1,6 @@
 CtrBootManager needs a configuration file to be customized. The configuration file must be ta following path:
 - SDCardRoot:/boot.cfg for CtrBootManager.3dsx
-- SDCardRoot:/a9lh.cfg for CtrBootManager9.bin
+- SDCardRoot:/a9lh.cfg for CtrBootManager9.bin and CtrBootManager9.firm
 
 This configuration file is a ".ini" document style. So the syntax of this file must look like this:
 
@@ -52,11 +52,11 @@ Those properties are integer values:
   - "10" is the X button
   - "11" is the Y button
 - "autobootfix" (only for 3DSX version) : the number of frames wait before automatic boot (it can avoid some instabilities)
-- "screeninit" (only for A9LH version) : screen initialization for direct chainloading
+- "screeninit" (only for A9LH/B9S version) : screen initialization for direct chainloading
   - This is only used when "timeout" is set to "0" and the recovery key is not pressed on CtrBootManager start
   - "0" means that the screen will not be initialized on direct chainloading
   - WARNING: If the chainloaded binary doesn't make any screen initalization, enabling this feature will make it crash!
-- "brightness" (only for A9LH version) : the screen initialization brightness
+- "brightness" (only for A9LH/B9S version) : the screen initialization brightness
   - Only 4 brightness levels are supported (values from 0 to 3)
   - Not used if the screen is already initialized on CtrBootManager start
 
@@ -96,14 +96,15 @@ Those properies are strings:
   - "0" means infinite attempts (never fallback)
   - If all attempts were wrong, the password check is considered as failed and we enter in the fallback
 - "failPath" : password fallback path
-  - It should be a ".dat" or a ".bin" file for A9LH
+  - It should be a ".dat", ".bin" or ".firm" file for A9LH/B9S
+  - ".firm" files are only supported by A9LH/B9S version
   - ".3dsx" files are only supported by 3DSX version
   - If this property is empty or not set, the console will freeze using the splash screen configuration
   - If this property is set to "shutdown", the console will be powered off
   - If this property is set to "reboot", the console will be rebooted
   - If this property is set to "homemenu", the console will return to home menu (3DSX version only)
 - "failOffset" : entry point offset (in hexadecimal value) used if password fallback path points out an existing binary file
-  - For ".3dsx" and most ".bin" binary files, it should be "0"
+  - For ".3dsx", ".firm" and most ".bin" binary files, it should be "0"
   - For most ".dat" binary files, it should be "12000"
 - "failImgTop" : splash image on top screen on password fallback
   - If this property is not set, the screen will stay on its last rendered image
@@ -307,7 +308,7 @@ However, the "framerate" will be ignored and, if the movie is compressed, you mu
 
     [entry]
     title=CtrBootManager with another configuration;
-    path=/luma/payloads/start_CtrBootManager9.bin;
+    path=/luma/payloads/CtrBootManager9.firm;
     offset=0;
     patchMemSearch=2F61396C682E63666700;
     patchMemOverwriteStr=/other_a9lh.cfg;
@@ -319,13 +320,14 @@ However, the "framerate" will be ignored and, if the movie is compressed, you mu
 All CtrBootManager versions read the following properties:
 - "title" : title to display in menu
 - "path" : the binary file path
-  - It should be a ".dat" or a ".bin" file for A9LH
+  - It should be a ".dat", ".bin" or ".firm" file for A9LH/B9S
+  - ".firm" files are only supported by A9LH/B9S version
   - ".3dsx" files are only supported by 3DSX version
   - If this property is set to "shutdown", the console will be powered off
   - If this property is set to "reboot", the console will be rebooted
   - If this property is set to "homemenu", the console will return to home menu (3DSX version only)
 - "offset" : entry point offset (in hexadecimal value) if "path" points out a binary file
-  - For ".3dsx" and most ".bin" binary files, it should be "0"
+  - For ".3dsx", ".firm" and most ".bin" binary files, it should be "0"
   - For most ".dat" binary files, it should be "12000"
 - "thumbTop" : path to thumbnail which is displayed on top screen when the entry is selected
 - "thumbTopParams" : top screen thumbnail parameters (ignored if "thumbTop" is empty)
@@ -352,10 +354,10 @@ Thumbnail parameter properties follow this syntax: "X:Y:W:H:A"
 Like background images, thumbnails are image raw data. Most formats can be converted to this raw data using this web page:
 https://xem.github.io/3DShomebrew/tools/image-to-bin.html
 
-A9LH version supports binary patch feature. This feature allow to dynamicaly modify the loaded binary.
+A9LH/B9S version supports binary patch feature. This feature allow to dynamicaly modify the loaded binary.
 The feature primary usage was for Luma3DS which must internally have its path for GBA and TWL reboot support.
 
-So the following properties are read by A9LH version:
+So the following properties are read by A9LH/B9S version:
 - "patchMemSearch" : binary data (in hexadecimal form) to search in loaded binary file
 - "patchMemOverwrite" : binary data (in hexadecimal form) which will be used to overwrite found "patchMemSearch"
 - "patchMemOverwriteStr" : binary string which will be used to overwrite found "patchMemSearch"
@@ -372,7 +374,7 @@ So the following properties are read by A9LH version:
 
 Some useful "patchMemOverwrite":
 - 730064006D0063003A002F00 => "sdmc:/" separated with null byte between each character (used for Luma3DS)
-- 2F61396C682E63666700 => "/a9lh.cfg" (CtrBootManager9.bin configuration file)
+- 2F61396C682E63666700 => "/a9lh.cfg" (CtrBootManager9 configuration file)
 
 The "[entry]" category text can be repeat for each boot entry to simplify configuration file reading.
 However, it is the "key" property which really ends an entry and starts a new one!
