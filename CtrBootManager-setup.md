@@ -1,6 +1,7 @@
-CtrBootManager needs a configuration file to be customized. The configuration file must be ta following path:
-- SDCardRoot:/boot.cfg for CtrBootManager.3dsx
-- SDCardRoot:/a9lh.cfg for CtrBootManager9.bin and CtrBootManager9.firm
+CtrBootManager needs a configuration file to be customized. The configuration file must be at following path:
+- SDCardRoot:/boot.cfg for CtrBootManager.3dsx (3DSX version)
+- SDCardRoot:/a9lh.cfg for CtrBootManager9.bin or CtrBootManager9.firm started from SD card (A9LH/B9S version)
+- SysNANDRoot:/CtrBootManager.cfg for CtrBootManager9.bin or CtrBootManager9.firm started from SysNAND (A9LH/B9S version)
 
 This configuration file is a ".ini" document style. So the syntax of this file must look like this:
 
@@ -20,6 +21,10 @@ Currently, CtrBootManager reads the following categories:
 - [top3DMovie] : setup for top screen right eye movie (only for 3DSX version, activates 3D mode)
 - [entry] : list of possible boot entries (first opened menu)
 
+A lot of properties are file pathes. File pathes must start with one of the following prefix:
+- "sdmc:/" for a file on SD card
+- "nand:/" for a file on SysNAND (only for A9LH/B9S version)
+- "/" for a file on the same drive as CtrBootManager was booted from
 
 # General category properties
 
