@@ -1,7 +1,7 @@
 CtrBootManager needs a configuration file to be customized. The configuration file must be at following path:
 - SDCardRoot:/boot.cfg for CtrBootManager.3dsx (3DSX version)
 - SDCardRoot:/a9lh.cfg for CtrBootManager9.bin or CtrBootManager9.firm started from SD card (A9LH/B9S version)
-- SysNANDRoot:/CtrBootManager.cfg for CtrBootManager9.bin or CtrBootManager9.firm started from SysNAND (A9LH/B9S version)
+- SysNANDRoot:/CtrBootManager.cfg for CtrBootManager9.firm started from SysNAND (B9S version)
 
 This configuration file is a ".ini" document style. So the syntax of this file must look like this:
 
@@ -379,6 +379,7 @@ So the following properties are read by A9LH/B9S version:
 
 Some useful "patchMemOverwrite":
 - 730064006D0063003A002F00 => "sdmc:/" separated with null byte between each character (used for Luma3DS)
+- 636F6E6669672E62696E00 => "config.bin" (Luma3DS configuration file: can be patched to test an older Luma3DS version without losing configuration for the newer version)
 - 2F61396C682E63666700 => "/a9lh.cfg" (CtrBootManager9 configuration file)
 
 The "[entry]" category text can be repeat for each boot entry to simplify configuration file reading.
